@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预约申请 - 校内设备预约与审批系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>校内设备预约与审批系统</h1>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>预约申请</h2>
+      
+      <div id="userSelectAlert" class="alert alert-warning" style="display: none;">
+        请先在首页选择登录用户
+      </div>
+      
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="equipmentSelect">选择设备 *</label>
+          <select id="equipmentSelect" required>
+            <option value="">请选择设备</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="dateSelect">选择日期 *</label>
+          <input type="date" id="dateSelect" required>
+        </div>
+        
+        <div class="form-group">
+          <label>可用时间段（点击选择）*</label>
+          <div id="timeSlotsContainer" class="alert alert-info">
+            请先选择设备和日期以查看可用时间段
+          </div>
+          <div id="timeSlots" class="time-slots"></div>
+        </div>
+        
+        <div class="form-group">
+          <label for="startTime">开始时间 *</label>
+          <input type="datetime-local" id="startTime" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="endTime">结束时间 *</label>
+          <input type="datetime-local" id="endTime" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="applicantName">申请人姓名 *</label>
+          <input type="text" id="applicantName" placeholder="请输入申请人姓名" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="purpose">使用用途</label>
+          <textarea id="purpose" rows="3" placeholder="请简要描述使用用途"></textarea>
+        </div>
+        
+        <div id="conflictAlert" class="alert alert-error" style="display: none;"></div>
+        
+        <button type="submit" class="btn btn-primary">提交预约申请</button>
+        <button type="button" class="btn btn-secondary" onclick="checkAvailability()">检查可用性</button>
+        <button type="button" class="btn btn-secondary" onclick="resetForm()">重置</button>
+      </form>
+    </div>
+    
+    <div id="calendarPreview" class="card" style="display: none;">
+      <h2>该设备未来7天占用情况</h2>
+      <div id="miniCalendar"></div>
+    </div>
+  </div>
+  
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

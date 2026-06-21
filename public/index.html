@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首页 - 校内设备预约与审批系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>校内设备预约与审批系统</h1>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>欢迎使用校内设备预约与审批系统</h2>
+      <p style="margin-bottom: 20px; color: #666;">
+        本系统支持校内设备的在线预约、审批和归还管理。请先选择登录用户以继续使用。
+      </p>
+      
+      <div class="form-group">
+        <label for="userSelect">选择登录用户</label>
+        <select id="userSelect">
+          <option value="">请选择用户</option>
+        </select>
+      </div>
+      
+      <div id="currentUserInfo" class="alert alert-info" style="display: none;"></div>
+      
+      <div id="quickActions" style="display: none; margin-top: 20px;">
+        <h3 style="margin-bottom: 15px; font-size: 16px;">快捷操作</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="equipment.html" class="btn btn-primary">浏览设备</a>
+          <a href="booking.html" class="btn btn-success">我要预约</a>
+          <a href="calendar.html" class="btn btn-warning">查看日历</a>
+          <a href="my-bookings.html" class="btn btn-secondary">我的预约</a>
+          <a href="admin.html" id="adminLink" class="btn btn-danger" style="display: none;">审批管理</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>系统说明</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+          <h4 style="color: #667eea; margin-bottom: 10px;">🔍 设备浏览</h4>
+          <p style="font-size: 14px; color: #666;">按分类浏览所有可用设备，查看设备详情和位置信息</p>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+          <h4 style="color: #10b981; margin-bottom: 10px;">📅 在线预约</h4>
+          <p style="font-size: 14px; color: #666;">选择设备和时间段提交预约申请，系统自动检测时间冲突</p>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+          <h4 style="color: #f59e0b; margin-bottom: 10px;">⏰ 日历视图</h4>
+          <p style="font-size: 14px; color: #666;">以日历方式查看未来7天所有设备的预约占用情况</p>
+        </div>
+        <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
+          <h4 style="color: #ef4444; margin-bottom: 10px;">✅ 审批管理</h4>
+          <p style="font-size: 14px; color: #666;">管理员可审批预约申请，支持通过、驳回和标记归还</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>测试账号</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>用户名</th>
+              <th>姓名</th>
+              <th>角色</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>admin</td>
+              <td>系统管理员</td>
+              <td><span class="badge badge-approved">管理员</span></td>
+              <td>可审批预约、标记归还</td>
+            </tr>
+            <tr>
+              <td>zhangsan</td>
+              <td>张三</td>
+              <td><span class="badge badge-pending">普通用户</span></td>
+              <td>可预约设备</td>
+            </tr>
+            <tr>
+              <td>lisi</td>
+              <td>李四</td>
+              <td><span class="badge badge-pending">普通用户</span></td>
+              <td>可预约设备</td>
+            </tr>
+            <tr>
+              <td>wangwu</td>
+              <td>王五</td>
+              <td><span class="badge badge-pending">普通用户</span></td>
+              <td>可预约设备</td>
+            </tr>
+            <tr>
+              <td>zhaoliu</td>
+              <td>赵六</td>
+              <td><span class="badge badge-pending">普通用户</span></td>
+              <td>可预约设备</td>
+            </tr>
+            <tr>
+              <td>qianqi</td>
+              <td>钱七</td>
+              <td><span class="badge badge-pending">普通用户</span></td>
+              <td>可预约设备</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

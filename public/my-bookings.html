@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的预约 - 校内设备预约与审批系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>校内设备预约与审批系统</h1>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>我的预约记录</h2>
+      
+      <div id="userSelectAlert" class="alert alert-warning" style="display: none;">
+        请先在首页选择登录用户
+      </div>
+      
+      <div class="filter-bar">
+        <select id="statusFilter">
+          <option value="">全部状态</option>
+          <option value="pending">待审批</option>
+          <option value="approved">已批准</option>
+          <option value="rejected">已驳回</option>
+          <option value="returned">已归还</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="loadMyBookings()">刷新</button>
+      </div>
+      
+      <div id="myBookingsList">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>加载中...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/common.js"></script>
+  <script src="js/my-bookings.js"></script>
+</body>
+</html>

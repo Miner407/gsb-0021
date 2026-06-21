@@ -10,6 +10,7 @@ const PORT = 3000;
 app.use(cors());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
 
 const dbPath = path.join(__dirname, 'equipment.db');
 const db = new sqlite3.Database(dbPath);

@@ -281,6 +281,153 @@ const runTests = async () => {
     assert('状态码 200', res.status === 200, `实际: ${res.status}, ${res.body ? res.body.error : ''}`);
   }
 
+  console.log('\n【测试23】获取不存在的预约详情');
+  res = await request({ method: 'GET', path: '/api/bookings/99999' });
+  assert('状态码 404', res.status === 404, `实际: ${res.status}`);
+
+  console.log('\n【测试24】删除不存在的预约');
+  res = await request({ method: 'DELETE', path: '/api/bookings/99999' });
+  assert('状态码 404', res.status === 404, `实际: ${res.status}`);
+
+  console.log('\n【测试25】审批不存在的预约');
+  res = await request({ method: 'POST', path: '/api/bookings/99999/approve' }, { reviewed_by: 1 });
+  assert('状态码 404', res.status === 404, `实际: ${res.status}`);
+
+  console.log('\n【测试26】驳回不存在的预约');
+  res = await request({ method: 'POST', path: '/api/bookings/99999/reject' }, { reviewed_by: 1, review_note: '测试' });
+  assert('状态码 404', res.status === 404, `实际: ${res.status}`);
+
+  console.log('\n【测试27】标记不存在的预约归还');
+  res = await request({ method: 'POST', path: '/api/bookings/99999/return' });
+  assert('状态码 404', res.status === 404, `实际: ${res.status}`);
+
+  console.log('\n【测试28】删除已批准预约（应失败）');
+  res = await request({ method: 'GET', path: '/api/bookings?status=approved' });
+  const approvedForDelete = res.body || [];
+  if (approvedForDelete.length > 0) {
+    const deleteId = approvedForDelete[0].id;
+    res = await request({ method: 'DELETE', path: `/api/bookings/${deleteId}` });
+    assert('状态码 400', res.status === 400, `实际: ${res.status}`);
+  } else {
+    console.log('  - 跳过: 没有已批准预约');
+  }
+
+  console.log('\n【测试29】标记已归还预约归还（应失败）');
+  res = await request({ method: 'GET', path: '/api/bookings?status=returned' });
+  const returnedForReturn = res.body || [];
+  if (returnedForReturn.length > 0) {
+    const returnId = returnedForReturn[0].id;
+    res = await request({ method: 'POST', path: `/api/bookings/${returnId}/return` });
+    assert('状态码 400', res.status === 400, `实际: ${res.status}`);
+  } else {
+    console.log('  - 跳过: 没有已归还预约');
+  }
+
+  console.log('\n【测试30】审批已驳回预约（应失败）');
+  res = await request({ method: 'GET', path: '/api/bookings?status=rejected' });
+  const rejectedForApprove = res.body || [];
+  if (rejectedForApprove.length > 0) {
+    const approveId = rejectedForApprove[0].id;
+    res = await request({ method: 'POST', path: `/api/bookings/${approveId}/approve` });
+    assert('状态码 400', res.status === 400, `实际: ${res.status}`);
+  } else {
+    console.log('  - 跳过: 没有已驳回预约');
+  }
+
+  console.log('\n【测试31】创建预约 - 时间完全包含冲突');
+  const equipmentList2 = await request({ method: 'GET', path: '/api/equipment' });
+  const eqForTest = equipmentList2.body[0];
+  
+  const baseBooking = {
+    equipment_id: eqForTest.id,
+    user_id: 2,
+    applicant_name: '冲突测试1',
+    start_time: addDays(3, 10),
+    end_time: addDays(3, 12),
+    purpose: '基础预约'
+  };
+  res = await request({ method: 'POST', path: '/api/bookings' }, baseBooking);
+  const baseId = res.body ? res.body.id : null;
+  
+  const fullConflictBooking = {
+    equipment_id: eqForTest.id,
+    user_id: 3,
+    applicant_name: '冲突测试2',
+    start_time: addDays(3, 9),
+    end_time: addDays(3, 13),
+    purpose: '完全包含冲突'
+  };
+  res = await request({ method: 'POST', path: '/api/bookings' }, fullConflictBooking);
+  assert('状态码 409（完全包含冲突）', res.status === 409, `实际: ${res.status}`);
+
+  console.log('\n【测试32】创建预约 - 时间部分重叠（左边界）');
+  const leftConflictBooking = {
+    equipment_id: eqForTest.id,
+    user_id: 3,
+    applicant_name: '冲突测试3',
+    start_time: addDays(3, 9),
+    end_time: addDays(3, 11),
+    purpose: '左边界冲突'
+  };
+  res = await request({ method: 'POST', path: '/api/bookings' }, leftConflictBooking);
+  assert('状态码 409（左边界冲突）', res.status === 409, `实际: ${res.status}`);
+
+  console.log('\n【测试33】创建预约 - 时间部分重叠（右边界）');
+  const rightConflictBooking = {
+    equipment_id: eqForTest.id,
+    user_id: 3,
+    applicant_name: '冲突测试4',
+    start_time: addDays(3, 11),
+    end_time: addDays(3, 13),
+    purpose: '右边界冲突'
+  };
+  res = await request({ method: 'POST', path: '/api/bookings' }, rightConflictBooking);
+  assert('状态码 409（右边界冲突）', res.status === 409, `实际: ${res.status}`);
+
+  console.log('\n【测试34】清理测试预约');
+  if (baseId) {
+    await request({ method: 'DELETE', path: `/api/bookings/${baseId}` });
+  }
+
+  console.log('\n【测试35】获取指定日期设备可用时间段');
+  const testDate = addDays(2, 0).substring(0, 10);
+  res = await request({ method: 'GET', path: `/api/equipment/${eqForTest.id}/availability?date=${testDate}` });
+  assert('状态码 200', res.status === 200);
+  assert('返回时间段数组', res.body && Array.isArray(res.body.slots) && res.body.slots.length > 0);
+  assert('每个时间段包含available字段', res.body.slots.every(s => typeof s.available === 'boolean'));
+
+  console.log('\n【测试36】审批时冲突检测');
+  const pendingList = await request({ method: 'GET', path: '/api/bookings?status=pending' });
+  const pendings = pendingList.body || [];
+  
+  if (pendings.length >= 2) {
+    const pending1 = pendings[0];
+    const pending2 = pendings.find(p => 
+      p.equipment_id === pending1.equipment_id && 
+      p.id !== pending1.id &&
+      new Date(p.start_time) < new Date(pending1.end_time) &&
+      new Date(p.end_time) > new Date(pending1.start_time)
+    );
+    
+    if (pending2) {
+      res = await request({ method: 'POST', path: `/api/bookings/${pending1.id}/approve` }, {
+        reviewed_by: 1,
+        review_note: '先批准第一个'
+      });
+      
+      res = await request({ method: 'POST', path: `/api/bookings/${pending2.id}/approve` }, {
+        reviewed_by: 1,
+        review_note: '尝试批准冲突的第二个'
+      });
+      assert('审批冲突预约返回409', res.status === 409, `实际: ${res.status}`);
+      assert('返回冲突详情', res.body && res.body.conflicts);
+    } else {
+      console.log('  - 跳过: 没有找到冲突的待审批预约');
+    }
+  } else {
+    console.log('  - 跳过: 待审批预约数量不足');
+  }
+
   console.log('\n========================================');
   console.log('  测试结果汇总');
   console.log('========================================');

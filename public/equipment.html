@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设备列表 - 校内设备预约与审批系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>校内设备预约与审批系统</h1>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>设备列表</h2>
+      
+      <div class="filter-bar">
+        <select id="categoryFilter">
+          <option value="">全部分类</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="搜索设备名称或描述...">
+      </div>
+      
+      <div id="equipmentList">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>加载中...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/common.js"></script>
+  <script src="js/equipment.js"></script>
+</body>
+</html>

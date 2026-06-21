@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预约日历 - 校内设备预约与审批系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>校内设备预约与审批系统</h1>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>未来7天预约日历</h2>
+      
+      <div class="filter-bar">
+        <select id="equipmentFilter">
+          <option value="">全部设备</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="refreshCalendar()">刷新</button>
+      </div>
+      
+      <div id="calendarContainer">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>加载中...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/common.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>

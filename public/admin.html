@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审批管理 - 校内设备预约与审批系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>校内设备预约与审批系统</h1>
+    </div>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <h2>审批管理看板</h2>
+      
+      <div id="adminAlert" class="alert alert-warning" style="display: none;">
+        请使用管理员账号登录
+      </div>
+      
+      <div id="statsContainer" class="stats-bar"></div>
+      
+      <div class="filter-bar">
+        <select id="statusFilter">
+          <option value="">全部状态</option>
+          <option value="pending">待审批</option>
+          <option value="approved">已批准</option>
+          <option value="rejected">已驳回</option>
+          <option value="returned">已归还</option>
+        </select>
+        <input type="text" id="applicantSearch" placeholder="搜索申请人姓名...">
+        <select id="equipmentFilter">
+          <option value="">全部设备</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="loadAllBookings()">刷新</button>
+      </div>
+      
+      <div id="bookingsList">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>加载中...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
